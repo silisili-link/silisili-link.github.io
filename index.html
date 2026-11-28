@@ -1,607 +1,982 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>嘶哩嘶哩-永久网址发布页</title>
-<link rel="stylesheet" href="style.css?9">
-<script src="index.js?8" defer></script>
-<link rel="shortcut icon" href="#">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>哩哩动漫 · 域名 · 下载 · 预览 · 更新日志</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
 <style>
-    /* 基础兜底样式，确保页面独立可读 */
-    body {
-        margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        background: #f5f6f8;
-        color: #333;
-        line-height: 1.6;
-    }
-    .main {
-        max-width: 860px;
-        margin: 0 auto;
-        padding: 20px 16px 40px;
-    }
-    .logo { text-align: center; margin: 8px 0 22px; }
-    .logo img { max-width: 120px; height: auto; }
-    .box {
-        background: #fff;
-        border-radius: 14px;
-        padding: 22px 24px;
-        margin-bottom: 18px;
-        box-shadow: 0 2px 12px rgba(0,0,0,.05);
-    }
-    .content { font-size: 14px; color: #555; }
-    .content strong { color: #333; }
-    h3 { font-size: 18px; margin: 26px 0 12px; color: #222; }
-    h4 { font-size: 16px; margin: 18px 0 10px; color: #222; }
-    h5 { font-size: 14px; margin: 14px 0 8px; color: #444; }
-    a { color: #00AEEC; }
+  :root{
+    --pink:#ff4d7e;
+    --pink-2:#ff7aa2;
+    --pink-soft:#ffe3ec;
+    --pink-soft-2:#fff0f5;
+    --ink:#2b2228;
+    --muted:#8a7a82;
+    --line:#f3dde5;
+    --bg:#fff8fa;
+    --card:#ffffff;
+    --shadow:0 18px 50px rgba(255,77,126,.14);
+    --radius:22px;
+    --blue:#4f8cff;
+    --green:#22a06b;
+    --amber:#b97b1c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);overflow-x:hidden;
+  }
+  a{text-decoration:none;color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.3;z-index:-1;pointer-events:none}
+  .blob.b1{width:380px;height:380px;background:#ffd1e0;top:-120px;right:-100px}
+  .blob.b2{width:320px;height:320px;background:#ffe7c9;bottom:-100px;left:-120px}
 
-    /* ========== App 下载卡片 ========== */
-    .app-download-domain {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin-top: 10px;
-    }
-    .app-download-card {
-        background: #ffffff;
-        border-radius: 14px;
-        padding: 14px 16px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-        border: 1px solid #ececec;
-        box-sizing: border-box;
-    }
-    .app-download-card .app-left {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        min-width: 0;
-        flex: 1;
-    }
-    .app-download-card .app-icon-img {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        object-fit: cover;
-        flex-shrink: 0;
-    }
-    .app-download-card .app-text .app-title {
-        font-size: 15px;
-        font-weight: 700;
-        color: #222;
-        margin-bottom: 2px;
-    }
-    .app-download-card .app-text .app-sub {
-        font-size: 12px;
-        color: #888;
-    }
-    .app-download-card .tag {
-        font-size: 12px;
-        padding: 4px 10px;
-        border-radius: 999px;
-        white-space: nowrap;
-    }
-    .app-download-card .tag.new {
-        background: #fff0f6;
-        color: #d63384;
-        border: 1px solid #ffd1e8;
-    }
-    .app-download-card .tag.hot {
-        background: #fff7e6;
-        color: #b56500;
-        border: 1px solid #ffe5b4;
-    }
-    .app-download-card .tag.pc {
-        background: #eef7ff;
-        color: #1677c8;
-        border: 1px solid #b8dcff;
-    }
-    .app-download-card .status-wrap {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-shrink: 0;
-    }
-    .app-download-card .status {
-        font-size: 13px;
-        color: #999;
-        white-space: nowrap;
-    }
-    .app-download-card .btn {
-        padding: 8px 18px;
-        border-radius: 999px;
-        font-size: 14px;
-        font-weight: 600;
-        text-decoration: none;
-        white-space: nowrap;
-        border: none;
-        cursor: pointer;
-        display: inline-block;
-    }
-    .app-download-card .btn-pink { background: #ff4d94; color: #fff; }
-    .app-download-card .btn-pink:hover { background: #e04385; }
-    .app-download-card .btn-gray { background: #f2f2f2; color: #333; }
-    .app-download-card .btn-gray:hover { background: #e6e6e6; }
-    .app-download-card .btn-blue { background: #2b8cff; color: #fff; }
-    .app-download-card .btn-blue:hover { background: #1a75e0; }
+  /* 导航 */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,248,250,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;flex:none}
+  .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--pink-2));display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px rgba(255,77,126,.35)}
+  .logo svg{width:21px;height:21px}
+  .brand-name{font-weight:900;font-size:18px;letter-spacing:.4px}
+  .brand-name small{display:block;font-size:10.5px;font-weight:400;color:var(--muted);letter-spacing:1.6px}
+  .nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--pink)}
+  .ver-badge{font-size:12px;color:var(--pink);background:var(--pink-soft);padding:5px 12px;border-radius:999px;font-weight:500;white-space:nowrap}
 
-    .app-download-tip {
-        background: #fffaf2;
-        border-left: 4px solid #ffc94d;
-        border-radius: 10px;
-        padding: 12px 14px;
-        font-size: 14px;
-        color: #555;
-        line-height: 1.6;
-    }
-    .app-download-tip strong { color: #333; }
+  /* Hero */
+  .hero{padding:52px 0 34px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--pink);background:var(--pink-soft);padding:6px 15px;border-radius:999px;margin-bottom:20px;font-weight:500}
+  .hero-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--pink);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.45}}
+  h1{font-size:42px;line-height:1.24;font-weight:900;letter-spacing:.8px;margin-bottom:16px}
+  h1 .grad{background:linear-gradient(120deg,var(--pink),#ff9a6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{font-size:15.5px;color:var(--muted);line-height:1.9;max-width:470px;margin-bottom:24px}
+  .chip-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+  .chip{font-size:12.5px;color:var(--ink);background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+  .chip i{color:var(--pink);font-style:normal;margin-right:5px}
+  .dl-row{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:flex;align-items:center;gap:11px;padding:14px 20px;border-radius:16px;transition:.25s;cursor:pointer;border:none;font-family:inherit}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-primary{background:linear-gradient(135deg,var(--pink),var(--pink-2));color:#fff;box-shadow:var(--shadow)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 55px rgba(255,77,126,.28)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--pink);color:var(--pink)}
+  .btn .t{font-weight:700;font-size:14.5px;line-height:1.2;display:block}
+  .btn .s{font-size:11px;opacity:.78;margin-top:3px;display:block}
+  .hero-stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+  .stat b{font-size:21px;font-weight:900;display:block}
+  .stat span{font-size:11.5px;color:var(--muted)}
+  .hero-art{position:relative;display:grid;place-items:center}
+  .hero-art .blob-bg{position:absolute;width:340px;height:340px;border-radius:50%;background:linear-gradient(160deg,#ffe9f1,#fff3e6)}
+  .hero-art img{position:relative;width:min(320px,74%);border-radius:32px;box-shadow:0 28px 66px rgba(255,77,126,.18);animation:float 5s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 
-    /* ========== 更新日志结构化样式 ========== */
-    .log-list { margin-top: 6px; }
-    .log-item {
-        padding: 10px 0;
-        border-bottom: 1px dashed #eee;
-    }
-    .log-item:last-child { border-bottom: none; }
-    .log-date {
-        font-size: 13px;
-        font-weight: 700;
-        color: #ff4d94;
-        margin-bottom: 4px;
-    }
-    .log-content {
-        margin: 0;
-        padding-left: 18px;
-        color: #555;
-        font-size: 14px;
-    }
-    .log-content li { margin-bottom: 3px; }
-    .log-note {
-        color: #999;
-        font-size: 13px;
-        margin-top: 4px;
-    }
+  /* 跑马灯 */
+  .marquee{margin:16px 0 4px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:14px 0;overflow:hidden;white-space:nowrap}
+  .marquee-track{display:inline-flex;gap:44px;animation:scroll 26s linear infinite}
+  .marquee-track span{font-size:13.5px;color:var(--muted);font-weight:500}
+  .marquee-track span::before{content:"✦";color:var(--pink);margin-right:9px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-    /* ========== 列表 ========== */
-    ul.plain-list {
-        padding-left: 20px;
-        margin: 6px 0 12px;
-    }
-    ul.plain-list li {
-        line-height: 2;
-        font-size: 14px;
-        color: #555;
-    }
+  /* 通用区块 */
+  section{padding:56px 0;scroll-margin-top:80px}
+  .sec-head{text-align:center;margin-bottom:38px}
+  .sec-head .kicker{font-size:12.5px;color:var(--pink);font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+  .sec-head h2{font-size:31px;font-weight:900;letter-spacing:.8px}
+  .sec-head p{color:var(--muted);margin-top:10px;font-size:14.5px}
+  .idx{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--pink);color:#fff;font-size:13px;font-weight:800;margin-right:9px;vertical-align:3px}
 
-    /* ========== 手机端适配 ========== */
-    @media (max-width: 640px) {
-        .box { padding: 16px; }
-        .app-download-card {
-            flex-direction: column;
-            align-items: flex-start;
-        }
-        .app-download-card .app-left { width: 100%; }
-        .app-download-card .status-wrap {
-            width: 100%;
-            justify-content: space-between;
-        }
-    }
+  /* §1 域名 */
+  #domains{background:radial-gradient(circle at 15% 0%,#fff3f8,#f7f9ff 72%)}
+  .dom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .dom{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px;transition:.25s;position:relative;overflow:hidden}
+  .dom:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .dom::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--green),#5fd6a5)}
+  .dom-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .dom-name{font-size:16px;font-weight:800;letter-spacing:.2px;word-break:break-all}
+  .dom-go{font-size:12px;font-weight:600;color:#fff;background:var(--pink);padding:5px 12px;border-radius:999px;white-space:nowrap}
+  .dom-go:hover{filter:brightness(1.06)}
+  .dom-status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--green);font-weight:600;margin:12px 0 4px}
+  .dom-status .d{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(34,160,107,.12)}
+  .dom-lat{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:6px}
+  .dom-bar{height:6px;border-radius:999px;background:#f2eef1;overflow:hidden}
+  .dom-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5fd6a5,var(--green))}
+  .dom-bar i.slow{background:linear-gradient(90deg,#ffcf8a,#e09a2a)}
+  .dom-note{font-size:11.5px;color:#a08e97;margin-top:10px;line-height:1.7}
+
+  .tip-card{display:flex;gap:13px;align-items:flex-start;background:#fffaf0;border:1px solid #ffe6bd;border-radius:16px;padding:16px 20px;margin-top:20px;font-size:13px;color:#8c6a35;line-height:1.8}
+  .tip-card b{color:var(--amber)}
+  .mirror{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+  .mirror .m-t{font-size:14px;font-weight:700}
+  .mirror .m-s{font-size:12px;color:var(--muted);margin-top:3px}
+  .mirror a{margin-left:auto;font-size:13px;font-weight:700;color:var(--pink)}
+
+  /* §2 下载 */
+  #download-center{background:#fff}
+  .dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .dl-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;transition:.25s;position:relative;overflow:hidden}
+  .dl-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--pink),var(--pink-2))}
+  .dl-card.alt::before{background:linear-gradient(90deg,var(--blue),#6bd5ff)}
+  .dl-card.dim::before{background:linear-gradient(90deg,#c9b6bf,#e7dbe1)}
+  .dl-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .dl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:5px}
+  .dl-card h3{font-size:18.5px;font-weight:800;line-height:1.4}
+  .dl-badge{font-size:11px;padding:4px 10px;border-radius:999px;background:var(--pink-soft);color:var(--pink);font-weight:500;white-space:nowrap}
+  .dl-badge.blue{background:rgba(79,140,255,.12);color:var(--blue)}
+  .dl-badge.gray{background:#f1ecef;color:#9e8d95}
+  .dl-meta{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .dl-list{font-size:13px;color:#5f4e57;line-height:2;margin-bottom:6px}
+  .dl-list li{list-style:none;display:flex;gap:8px}
+  .dl-list li em{font-style:normal;flex:none}
+  .dl-btns{margin-top:auto;display:flex;flex-direction:column;gap:9px;padding-top:14px}
+  .dl-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 14px;border-radius:12px;font-size:13.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--pink),var(--pink-2));box-shadow:0 10px 24px rgba(255,77,126,.22);transition:.2s}
+  .dl-btn:hover{filter:brightness(1.05);transform:translateY(-2px)}
+  .dl-btn.blue{background:linear-gradient(135deg,var(--blue),#6bd5ff);box-shadow:0 10px 24px rgba(79,140,255,.22)}
+  .dl-btn.line{background:#fff;color:var(--muted);border:1.5px solid var(--line);box-shadow:none}
+  .dl-btn.line:hover{color:var(--pink);border-color:var(--pink-soft)}
+  .dl-note{font-size:11.5px;color:#a08e97;line-height:1.7;margin-top:5px}
+
+  /* §3 预览 */
+  #gallery{background:linear-gradient(180deg,#fff,var(--pink-soft-2))}
+  .sub-head{display:flex;align-items:center;gap:12px;margin:38px 0 18px}
+  .sub-head:first-of-type{margin-top:0}
+  .sub-tag{font-size:12.5px;font-weight:700;color:#fff;background:var(--pink);padding:6px 14px;border-radius:999px;white-space:nowrap}
+  .sub-tag.pc{background:var(--blue)}
+  .sub-head .sub-note{font-size:12.5px;color:var(--muted)}
+  .shot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .shot{background:#fff;border-radius:24px;padding:11px;box-shadow:0 14px 40px rgba(255,77,126,.1);border:1px solid var(--line)}
+  .shot.wide{grid-column:1 / -1;margin-top:6px}
+  .phone{border-radius:20px;background:#171216;padding:7px;overflow:hidden}
+  .phone img{border-radius:15px;width:100%;aspect-ratio:9/19.2;object-fit:cover}
+  .phone.wide{padding:8px}
+  .phone.wide img{aspect-ratio:2340/1080;object-fit:cover}
+  .shot-cap{display:flex;align-items:center;justify-content:space-between;padding:11px 5px 2px}
+  .shot-cap b{font-size:12.5px}
+  .shot-cap span{font-size:10.5px;color:var(--pink);background:var(--pink-soft);padding:4px 9px;border-radius:999px}
+  .pc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .pc-shot{background:#fff;border-radius:20px;padding:10px;border:1px solid var(--line);box-shadow:0 12px 34px rgba(79,140,255,.08)}
+  .pc-shot.span2{grid-column:1 / -1}
+  .desktop{border-radius:13px;background:#171216;padding:6px;overflow:hidden}
+  .desktop img{border-radius:9px;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .pc-shot .shot-cap span{color:var(--blue);background:rgba(79,140,255,.1)}
+
+  /* §4 更新日志 */
+  #changelog{background:#fff}
+  .log-block + .log-block{margin-top:44px;padding-top:36px;border-top:1px dashed var(--line)}
+  .lb-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+  .lb-title{font-size:19px;font-weight:900;letter-spacing:.4px}
+  .lb-desc{font-size:12.5px;color:var(--muted)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 24px;align-items:center}
+  .legend i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:1px}
+  .legend .l-ax{background:#C2410C}
+  .legend .l-pc{background:#3F5C8A}
+  .legend .l-none{width:16px;height:0;border-top:1px dashed #c9c7c0;vertical-align:3px}
+
+  .evo{display:flex;flex-direction:column}
+  .evo-row{display:grid;grid-template-columns:112px 1fr 1fr;gap:14px;padding:14px 0;border-top:1px solid #eee6e9}
+  .evo-row:last-child{border-bottom:1px solid #eee6e9}
+  .evo-date{font-size:11.5px;color:var(--muted);line-height:1.55;font-weight:500}
+  .evo-date em{display:block;font-style:normal;font-size:10.5px;color:var(--pink);font-weight:700;margin-top:2px}
+  .e-item{border-left:3px solid #C2410C;padding:1px 0 1px 11px}
+  .e-item.pc{border-left-color:#3F5C8A}
+  .e-item.none{border-left:3px dashed #c9c7c0;color:#9a9298;font-size:11.5px;display:flex;align-items:center}
+  .e-head{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .e-head .vt{font-size:11px;font-weight:500;color:var(--muted)}
+  .e-head .nw{font-size:10px;font-weight:700;color:#fff;background:var(--pink);padding:2px 6px;border-radius:5px}
+  .e-body{font-size:12.5px;color:#5c5058;line-height:1.7;margin-top:4px}
+  .e-item.current{background:linear-gradient(90deg,var(--pink-soft-2),transparent);border-radius:0 8px 8px 0}
+
+  .his{display:flex;flex-direction:column;gap:0}
+  .his-item{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:13px 0;border-top:1px solid #f2ecef}
+  .his-item:last-child{border-bottom:1px solid #f2ecef}
+  .his-date{font-size:12px;color:var(--muted);font-weight:600;padding-top:2px}
+  .his-body{font-size:13px;color:#4b4048;line-height:1.85}
+  .his-body li{list-style:none;display:flex;gap:7px}
+  .his-body li span.n{color:var(--pink);font-weight:700;flex:none;min-width:22px}
+  .his-note{font-size:12px;color:#9a8b93;margin-top:5px;line-height:1.7;background:var(--pink-soft-2);border-radius:8px;padding:7px 10px;display:inline-block}
+  .his-item:first-child .his-date{color:var(--pink)}
+
+  /* CTA */
+  .cta{background:linear-gradient(135deg,var(--pink),#ff8a6b);border-radius:28px;padding:42px 34px;color:#fff;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;box-shadow:var(--shadow)}
+  .cta h2{font-size:27px;font-weight:900;margin-bottom:10px}
+  .cta p{opacity:.92;font-size:14px;line-height:1.9}
+  .cta-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .cta .btn-primary{background:#fff;color:var(--pink);box-shadow:none}
+  .cta .btn-ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+  .cta .btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;border-color:#fff}
+  .qr-box{background:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink)}
+  .qr{width:138px;height:138px;border-radius:12px;object-fit:contain;background:#fff;display:block}
+  .qr-box b{font-size:14px}
+  .qr-box span{font-size:11px;color:var(--muted);text-align:center}
+
+  /* 页脚 */
+  footer{padding:34px 0 44px;color:var(--muted);font-size:12.5px;line-height:1.9}
+  .f-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line)}
+  .f-brand{font-weight:800;color:var(--ink);font-size:14.5px;margin-bottom:5px}
+  .f-col b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:5px}
+  .f-col a{color:var(--pink);word-break:break-all}
+  .f-bottom{text-align:center;margin-top:22px;font-size:11.5px;color:#b3a2ab}
+
+  /* 动效 & toast */
+  .reveal{opacity:0;transform:translateY(22px);transition:.65s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(18px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:88vw;text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:1000px){
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .hero-art{order:-1}
+    h1{font-size:32px}
+    .dom-grid,.dl-grid{grid-template-columns:1fr}
+    .shot-grid{grid-template-columns:repeat(2,1fr)}
+    .pc-grid{grid-template-columns:1fr}
+    .evo-row{grid-template-columns:1fr;gap:8px}
+    .evo-date{display:flex;gap:8px;align-items:center}
+    .cta{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:620px){
+    .wrap{padding:0 16px}
+    .nav-inner{height:58px}
+    .logo{width:34px;height:34px}
+    .brand-name{font-size:16px}
+    .ver-badge{font-size:11px;padding:4px 9px}
+    .hero{padding:26px 0 12px}
+    .hero-art img{width:min(230px,58%)}
+    h1{font-size:26px;letter-spacing:.3px}
+    .hero-sub{font-size:13.5px}
+    .chip{font-size:11.5px;padding:6px 11px}
+    .btn{flex:1;min-width:0;padding:12px 14px;border-radius:13px}
+    .btn .t{font-size:13px}
+    .btn .s{font-size:10px}
+    section{padding:34px 0}
+    .sec-head h2{font-size:22px}
+    .sec-head p{font-size:12.5px}
+    .sec-head .kicker{font-size:11px;letter-spacing:2px}
+    .dom{padding:18px 16px;border-radius:16px}
+    .dom-name{font-size:14.5px}
+    .mirror{padding:14px 16px}
+    .mirror a{margin-left:0}
+    .dl-card{padding:20px 16px;border-radius:18px}
+    .dl-card h3{font-size:16.5px}
+    .dl-list{font-size:12.5px;line-height:1.95}
+    .shot-grid{gap:10px}
+    .shot{padding:8px;border-radius:18px}
+    .shot-cap{flex-direction:column;align-items:flex-start;gap:4px;padding:9px 3px 1px}
+    .shot-cap b{font-size:11.5px}
+    .shot-cap span{font-size:10px}
+    .pc-grid{gap:10px}
+    .evo-row{padding:12px 0}
+    .e-head{font-size:13px}
+    .e-body{font-size:12px}
+    .his-item{grid-template-columns:1fr;gap:6px;padding:11px 0}
+    .his-body{font-size:12.5px}
+    .cta{padding:24px 18px;border-radius:20px}
+    .cta h2{font-size:19px}
+    .cta-btns{flex-direction:column}
+    .cta .btn{width:100%}
+    .qr{width:110px;height:110px}
+    .f-grid{flex-direction:column;gap:14px}
+    .blob.b1,.blob.b2{display:none}
+    .idx{width:23px;height:23px;font-size:12px}
+  }
 </style>
 </head>
 <body>
-<div class="main">
-    <div class="logo">
-        <img src="https://tncache1-f1.v3mh.com/image/2024/07/20/1cf2e889e9604466769a3f2544180b47.png" alt="Logo">
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      <span class="brand-name">哩哩动漫<small>SILISILI · LILI ANIME</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#domains">域名地址</a>
+      <a href="#download-center">下载版本</a>
+      <a href="#gallery">界面预览</a>
+      <a href="#changelog">更新日志</a>
     </div>
+    <span class="ver-badge">v1.0.10 / PC v1.0.3</span>
+  </div>
+</nav>
 
-    <!-- ================= 主信息区 ================= -->
-    <div class="box">
-        <div class="content">
-            <p>这里是嘶哩嘶哩的发布站，用于公布嘶哩嘶哩的最新可用域名。如果你使用的嘶哩嘶哩域名无法访问，那么这个页面可以帮你回到嘶哩嘶哩。<br><br><strong style="color:#f38fc4;">此页面长期维护和更新，嘶哩嘶哩强烈建议收藏保存！</strong></p>
-        </div>
-
-        <h3>App下载</h3>
-        <div class="app-download-domain">
-
-            <!-- 哩哩动漫（升级版） -->
-            <div class="app-download-card" style="border: 1px solid #ffd1e8; background: linear-gradient(135deg,#ffffff,#fff7fb);">
-                <div class="app-left">
-                    <img class="app-icon-img" src="https://i1.go2yd.com/image.php?url=YD_cnt_274_020K2XCb3Fjt" alt="哩哩动漫图标">
-                    <div class="app-text">
-                        <div class="app-title">哩哩动漫</div>
-                        <div class="app-sub">全新升级版 · 数据互通</div>
-                    </div>
-                    <span class="tag new">新版推荐</span>
-                </div>
-                <div class="status-wrap">
-                    <span class="status">Android 1.0.9</span>
-                    <a href="https://silisili.lanzouu.com/iEL464gt3r9e" class="btn btn-pink">立即下载</a>
-                </div>
-            </div>
-
-                        <!-- ✅ 新增：PC版 -->
-            <div class="app-download-card" style="border: 1px solid #cfe8ff; background: linear-gradient(135deg,#ffffff,#f5fbff);">
-                <div class="app-left">
-                    <img class="app-icon-img" src="https://i1.go2yd.com/image.php?url=YD_cnt_274_020K2XCb3Fjt" alt="哩哩动漫PC版图标">
-                    <div class="app-text">
-                        <div class="app-title">哩哩动漫 PC版</div>
-                        <div class="app-sub">电脑端客户端 · 数据互通</div>
-                    </div>
-                    <span class="tag pc">电脑版</span>
-                </div>
-                <div class="status-wrap">
-                    <span class="status">Windows 1.0.2</span>
-                    <a href="https://silisili.lanzouu.com/ioLnv4gtaonc" class="btn btn-blue" target="_blank" rel="noopener">立即下载</a>
-                </div>
-            </div>
-
-            <!-- 提示说明 -->
-            <div class="app-download-tip">
-                💡 <strong>说明：</strong>哩哩动漫是嘶哩嘶哩的升级版，追番体验更好。新老 APP 会同时维护，账号数据互通，大家可根据喜好选择使用。
-            </div>
-
-            <!-- 嘶哩嘶哩 Android版（原版） -->
-            <div class="app-download-card">
-                <div class="app-left">
-                    <img class="app-icon-img" src="https://i1.go2yd.com/image.php?url=YD_cnt_139_01akTswvJfha" alt="嘶哩嘶哩图标">
-                    <div class="app-text">
-                        <div class="app-title">嘶哩嘶哩 Android版</div>
-                        <div class="app-sub">原版安卓客户端</div>
-                    </div>
-                    <span class="tag hot">不再维护</span>
-                </div>
-                <div class="status-wrap">
-                    <span class="status">3.2.5 版本</span>
-                    <a href="https://www.silisili.link/app/3.2.5.apk" class="btn btn-gray">下载</a>
-                </div>
-            </div>
-
-            <!-- 嘶哩嘶哩 iOS版 -->
-            <div class="app-download-card">
-                <div class="app-left">
-                    <img class="app-icon-img" src="https://i1.go2yd.com/image.php?url=YD_cnt_139_01akTswvJfha" alt="嘶哩嘶哩图标">
-                    <div class="app-text">
-                        <div class="app-title">嘶哩嘶哩 iOS版</div>
-                        <div class="app-sub">自签安装包</div>
-                    </div>
-                </div>
-                <div class="status-wrap">
-                    <span class="status">3.2.3 版本</span>
-                    <a href="https://www.silisili.link/app/3.2.3.ipa" class="btn btn-gray">下载</a>
-                </div>
-            </div>
-
-
-
-        </div>
-
-        <h3>嘶哩嘶哩域名</h3>
-        <div class="domain" id="results"></div>
-
-        <div class="content">
-            <p>以上域名打开会是个搜索页面，点击「logo」弹窗，或者输入「silisilinb」,等待奇迹发生。</p>
-            <p>如果显示「无法访问」，则代表本地网络无法连接到服务器，该域名被当地运营商屏蔽。</p>
-            <p>如果以上域名均显示无法访问，建议更改本机DNS尝试恢复正常访问（<a href="https://dudns.baidu.com/support/localdns/PC/index.html" target="_blank">PC电脑设置教程</a>、<a href="https://dudns.baidu.com/support/localdns/Mobile/index.html" target="_blank">手机设置教程</a>）。</p>
-            <div class="list">
-                <div class="list-main">
-                    <div class="list-content">
-                        <h4>阿里DNS</h4>
-                        <p>223.5.5.5<br>223.6.6.6</p>
-                    </div>
-                    <div class="list-content">
-                        <h4>腾讯DNS</h4>
-                        <p>119.29.29.29</p>
-                    </div>
-                    <div class="list-content">
-                        <h4>114DNS</h4>
-                        <p>114.114.114.114<br>114.114.115.115</p>
-                    </div>
-                </div>
-            </div>
-            <div class="content-foot">
-                若修改DNS后依然无法访问嘶哩嘶哩，那可能是缘分还不够。
-            </div>
-        </div>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <div class="hero-tag"><span class="dot"></span>2026.11.28 双端同步更新 · 数据互通</div>
+      <h1>嘶哩嘶哩 / 哩哩动漫<br><span class="grad">永久发布展示页</span></h1>
+      <p class="hero-sub">域名地址、双端下载、真实界面预览与完整更新日志，一页看全。域名失效时看这里，下载地址变动也看这里。</p>
+      <div class="chip-row">
+        <span class="chip"><i>◆</i>3 个可用域名</span>
+        <span class="chip"><i>◆</i>安卓 v1.0.10</span>
+        <span class="chip"><i>◆</i>PC 版 v1.0.3</span>
+        <span class="chip"><i>◆</i>原版 3.2.5 仍可用</span>
+        <span class="chip"><i>◆</i>双端数据互通</span>
+      </div>
+      <div class="dl-row">
+        <a class="btn btn-primary" href="#download-center">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
+          <span><span class="t">前往下载中心</span><span class="s">安卓 / PC / 原版</span></span>
+        </a>
+        <a class="btn btn-ghost" href="https://silisili-link.github.io/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm6.9 6h-2.6a15 15 0 0 0-1-2.6A8 8 0 0 1 18.9 8zM12 4a13 13 0 0 1 1.9 4H10.1A13 13 0 0 1 12 4zm-3.4 6h6.8a15 15 0 0 1 0 4H8.6a15 15 0 0 1 0-4zm-1.4-2A8 8 0 0 1 5.1-2.6 15 15 0 0 0-1 2.6zM4 12a8 8 0 0 1 .1-1h3a17 17 0 0 0 0 2H4.1A8 8 0 0 1 4 12zm1.1 3h2.6a15 15 0 0 0 1 2.6A8 8 0 0 1 5.1 15zm6.9 5a13 13 0 0 1-1.9-4h3.8A13 13 0 0 1 12 20zm2.3-6H9.7a15 15 0 0 1 0-4h4.6a15 15 0 0 1 0 4zm.2 5.9a15 15 0 0 0 1-2.6h2.6A8 8 0 0 1 14.5 19z"/></svg>
+          <span><span class="t">失联发布页</span><span class="s">silisili-link.github.io</span></span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>3</b><span>可用域名</span></div>
+        <div class="stat"><b>12+</b><span>安卓版本迭代</span></div>
+        <div class="stat"><b>4</b><span>桌面版迭代</span></div>
+        <div class="stat"><b>50</b><span>站点更新记录</span></div>
+      </div>
     </div>
-
-    <!-- ================= 苹果自签教程 ================= -->
-    <div class="box">
-        <div class="content">
-            <h4>苹果应用自签全流程：</h4>
-            <h5>电脑端：</h5>
-            <ul class="plain-list">
-                <li>1、下载爱思助手，</li>
-                <li>2、连接苹果手机，</li>
-                <li>3、工具箱---IPA签名</li>
-                <li>4、使用apple id签名</li>
-                <li>5、添加Apple ID</li>
-                <li>6、输入完成appleid账号密码（包括86180*******，密码）</li>
-                <li>7、添加IPA文件（就是没有签名过的应用文件）</li>
-                <li>8、勾选ipa及appleid（2处都要点，有2处需要打钩！！）</li>
-                <li>9、点击开始签名</li>
-                <li>10、完成后，点击“打开已签名IPA位置”</li>
-                <li>11、双击应用开始安装</li>
-            </ul>
-            <h5>手机端：</h5>
-            <ul class="plain-list">
-                <li>12、打开“通用”“设备管理”信任</li>
-                <li>13、打开开发者模式（隐私与安全、安全性、开发者模式）</li>
-            </ul>
-            <h5>签名错误提示，一般就3种情况：</h5>
-            <ul class="plain-list">
-                <li>第一种情况，提示，证书申请失败！（将鼠标移动至红色字体的位置。后面会出现一串这样的英文提示。)<br>get +XcodeToken+err+SRP_Setp1+err:hsc = 200+ec=-20101+au=+em = Your+account+information+was+entered+incorrectly.</li>
-                <li>这种情况是说明Apple ID账号有误，点击添加Apple ID，重新输入正确的账号和密码即可。（如果id是手机号，需要在手机号码前添加86，如果已经添加，核对账号填的对不对）</li>
-                <li>第二种情况，出现这类报错：get +XcodeToken+err+GetGsldmsToken+err:hsc = 401+ec = -22406+au=+em = Your+Apple+ID+or+password+is+incorrect.</li>
-                <li>这种情况是说明Apple ID账号或者密码有误，点击添加Apple ID，重新输入正确的账号和密码即可。</li>
-                <li>第三种情况，输入都是正确的，无法签名，此时需要将苹果id在苹果官网登录激活下，再重新签名</li>
-            </ul>
-            <h4>苹果已签名安装包（企业签不稳定，暂不签名，建议按上面流程自签）：</h4>
-        </div>
+    <div class="hero-art reveal in">
+      <div class="blob-bg"></div>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WEQSbmLnuog2RVxz1H0c9R18nuf" alt="哩哩动漫吉祥物">
     </div>
+  </div>
+</header>
 
-    <!-- ================= 更新日志 ================= -->
-    <div class="box">
-        <div class="content">
-            <h4>更新日志</h4>
-            <div class="log-list">
-
-                <div class="log-item">
-                    <div class="log-date">2024-8-20</div>
-                    <ul class="log-content">
-                        <li>50、APP升级到3.2.3版本</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2024-8-19</div>
-                    <ul class="log-content">
-                        <li>48、PC端新增在线统计</li>
-                        <li>49、PC端新增实时聊天弹幕【鼠标右击“发送”可进行切换】</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2024-6-14</div>
-                    <ul class="log-content">
-                        <li>47、APP升级到3.2.2版本，老版本将全部失联</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2024-6-1</div>
-                    <ul class="log-content">
-                        <li>46、PC端弹幕系统更新，可以实时刷新弹幕，播放器新增在线观看人数显示。</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2024-03-26</div>
-                    <ul class="log-content">
-                        <li>44、PC端播放器升级，支持画中画功能。</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2024-1-11</div>
-                    <ul class="log-content">
-                        <li>43、APP升级到3.0.0版本，优化播放器，新增P2P技术，新增搜索预览，新增最近播放，优化后端设置</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2024-01-06</div>
-                    <ul class="log-content">
-                        <li>42、PC网页端新增云追番功能，追番记录调用收藏数据，跟随账号数据！-nice！</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-12-15</div>
-                    <ul class="log-content">
-                        <li>41、PC网页端播放记录（时光机）进行了升级，最大支持100个番剧记录，播放记录包含更新信息，追剧提醒，播放进度，最大程度方便追番！</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-11-28</div>
-                    <ul class="log-content">
-                        <li>39、推荐页面6图改8图。</li>
-                        <li>40、番剧更新表PC端改超内容下滚，尽量显示全部。</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-9-11</div>
-                    <ul class="log-content">
-                        <li>38、网页版页面代码重构，不清楚使用方法建议加闲聊群。</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-7-24</div>
-                    <ul class="log-content">
-                        <li>37、APP 升级至2.8.8版本:1.1.优化后台设置;2.其他小优化</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-7-6</div>
-                    <ul class="log-content">
-                        <li>36、APP 升级至2.8.7版本:1.修复弹幕库兼容导致的进度条卡顿问题 2.优化进入播放页可能导致的卡顿问题</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-5-30</div>
-                    <ul class="log-content">
-                        <li>36、APP 升级至2.8.6版本，优化播放全屏增加弹幕设置（文字大小、显示区域、弹幕速度、不透明度）</li>
-                        <li>37、修复APP可能无法播放bug。</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-5-26</div>
-                    <ul class="log-content">
-                        <li>35、APP 与 PC端弹幕同步</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-5-22</div>
-                    <ul class="log-content">
-                        <li>34、APP 苹果和安卓，双端大版本升级优化，体验更佳！！</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-5-9</div>
-                    <ul class="log-content">
-                        <li>32、PC端新增追番统计功能，详情页与播放页的播放器显示追番计数</li>
-                        <li>33、修复ipad播放器不识别，无法全屏问题，切换到wap播放器</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-4-18</div>
-                    <ul class="log-content">
-                        <li>29、PC端动态加载优化</li>
-                        <li>30、PC端播放记录优化，直接跳转到分集</li>
-                        <li>31、番剧时间表分番剧、国创</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-3-9</div>
-                    <ul class="log-content">
-                        <li>28、PC首页新增弹幕数统计；</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-3-7</div>
-                    <ul class="log-content">
-                        <li>25、首页：更新时间表换时间线，更换动态页；</li>
-                        <li>26、分类页：筛选功能点改点拉样式；</li>
-                        <li>27、本次更新重点：播放页：新增：支持宽屏窄屏切换，支持网页全屏，支持屏内选集</li>
-                    </ul>
-                    <div class="log-note">特别提醒，查看本次更新，需清空浏览器缓存！<br>满满的细节 （by 一只喵）</div>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-2-5</div>
-                    <ul class="log-content">
-                        <li>24、重构PC播放器代码，修复已知BUG，优化加载视频速度，支持全屏下一集播放</li>
-                    </ul>
-                    <div class="log-note">（by 一只喵）</div>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-1-31</div>
-                    <ul class="log-content">
-                        <li>22、PC页面全面升级，播放无刷新，可以丝滑点击下一集，播放页面集数改版</li>
-                        <li>23、PC播放器全面升级，丝滑加载，全屏播放优化，新增弹幕举报。</li>
-                    </ul>
-                    <div class="log-note">（by 一只喵）</div>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-1-10</div>
-                    <ul class="log-content">
-                        <li>21、初版APP和大家见面了 ，S站真真正意义上的第一个APP</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2023-1-9</div>
-                    <ul class="log-content">
-                        <li>19、PC端瀑布流修改至翻页</li>
-                        <li>20、升级后端程序为app作准备</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2022-11-28</div>
-                    <ul class="log-content">
-                        <li>18、手机页面改版升级，修复已知BUG</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2022-11-03</div>
-                    <ul class="log-content">
-                        <li>16、完善PC清空播放记录功能</li>
-                        <li>17、修复WAP页面历史记录显示错位</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2022-10-26</div>
-                    <ul class="log-content">
-                        <li>14、完成主站版本升级</li>
-                        <li>15、动态页修改为评论聚合</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2022-10-17</div>
-                    <ul class="log-content">
-                        <li>11、PC端弹幕播放器默认样式修改</li>
-                        <li>12、PC端分类新增排序方式</li>
-                        <li>13、优化首页焦点图显示方式</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2022-9-12</div>
-                    <ul class="log-content">
-                        <li>9、新增下载功能</li>
-                        <li>10、修复搜索后点击图片再次搜索</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2022-9-6</div>
-                    <ul class="log-content">
-                        <li>8、手机端H5播放器优化</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2022-9-2</div>
-                    <ul class="log-content">
-                        <li>7、完善点击收藏时，未登录时直接弹出登录框登录或注册</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2022-8-30</div>
-                    <ul class="log-content">
-                        <li>4、修复点击不增加问题</li>
-                        <li>5、修复弹幕不匹配问题</li>
-                        <li>6、修改分集颜色区别显示，区分当前集数</li>
-                    </ul>
-                </div>
-
-                <div class="log-item">
-                    <div class="log-date">2022-8-28</div>
-                    <ul class="log-content">
-                        <li>1、修复评论功能</li>
-                        <li>2、新增收藏功能</li>
-                        <li>3、新增会员中心</li>
-                    </ul>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <div class="copyright" style="text-align:center;font-size:12px;color:#999;padding:10px 0;">© 2024 嘶哩嘶哩 All rights reserved.</div>
+<div class="marquee">
+  <div class="marquee-track">
+    <span>域名全部连接成功</span><span>安卓 v1.0.10</span><span>PC 版 v1.0.3</span><span>跳过片头片尾</span><span>追番日志</span><span>桌面播放器</span><span>弹幕实时互动</span><span>系统级画中画</span>
+    <span>域名全部连接成功</span><span>安卓 v1.0.10</span><span>PC 版 v1.0.3</span><span>跳过片头片尾</span><span>追番日志</span><span>桌面播放器</span><span>弹幕实时互动</span><span>系统级画中画</span>
+  </div>
 </div>
+
+<!-- ================= §1 嘶哩嘶哩域名地址 ================= -->
+<section id="domains">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Part 01 · Domains</div>
+      <h2><span class="idx">1</span>嘶哩嘶哩域名地址</h2>
+      <p>三个域名当前均连接成功，延迟数值为最近一次探测结果</p>
+    </div>
+
+    <div class="dom-grid">
+      <div class="dom reveal">
+        <div class="dom-top">
+          <div class="dom-name">www.silisilifun.cc</div>
+          <a class="dom-go" href="https://www.silisilifun.cc" target="_blank" rel="noopener">访问</a>
+        </div>
+        <div class="dom-status"><span class="d"></span>连接成功</div>
+        <div class="dom-lat"><span>延迟</span><b>665.40 ms</b></div>
+        <div class="dom-bar"><i style="width:67.4%"></i></div>
+        <div class="dom-note">备用域名 · 若主域访问异常可切换此域名</div>
+      </div>
+
+      <div class="dom reveal">
+        <div class="dom-top">
+          <div class="dom-name">www.silisili.link</div>
+          <a class="dom-go" href="https://www.silisili.link" target="_blank" rel="noopener">访问</a>
+        </div>
+        <div class="dom-status"><span class="d"></span>连接成功</div>
+        <div class="dom-lat"><span>延迟</span><b>987.10 ms</b></div>
+        <div class="dom-bar"><i class="slow" style="width:100%"></i></div>
+        <div class="dom-note">延迟偏高 · 高峰期建议优先使用其他两个域名</div>
+      </div>
+
+      <div class="dom reveal">
+        <div class="dom-top">
+          <div class="dom-name">www.sssfun.cc</div>
+          <a class="dom-go" href="https://www.sssfun.cc" target="_blank" rel="noopener">访问</a>
+        </div>
+        <div class="dom-status"><span class="d"></span>连接成功</div>
+        <div class="dom-lat"><span>延迟</span><b>335.90 ms</b></div>
+        <div class="dom-bar"><i style="width:34%"></i></div>
+        <div class="dom-note">延迟最低 · 当前推荐首选访问域名</div>
+      </div>
+    </div>
+
+    <div class="tip-card reveal">
+      <span style="font-size:19px;line-height:1.2">💡</span>
+      <div><b>使用说明：</b>以上域名打开会是一个搜索页面，点击「logo」弹窗，或者输入「silisilinb」，等待奇迹发生。</div>
+    </div>
+
+    <div class="mirror reveal">
+      <div>
+        <div class="m-t">失联发布页（永久备援入口）</div>
+        <div class="m-s">全部域名失效时从这里找最新可用地址与下载入口</div>
+      </div>
+      <a href="https://silisili-link.github.io/" target="_blank" rel="noopener">silisili-link.github.io</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= §2 下载版本 ================= -->
+<section id="download-center">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Part 02 · Download</div>
+      <h2><span class="idx">2</span>下载版本</h2>
+      <p>三个版本任选，升级版与原版数据互通，可放心升级</p>
+    </div>
+
+    <div class="dl-grid">
+      <div class="dl-card reveal">
+        <div class="dl-top">
+          <h3>哩哩动漫 v1.0.10</h3>
+          <span class="dl-badge">20261128 升级版</span>
+        </div>
+        <div class="dl-meta">Android APK · 推荐安装</div>
+        <ul class="dl-list">
+          <li><em>⏭️</em>跳过片头片尾（打点 + 自动跳）</li>
+          <li><em>💊</em>胶囊 toast</li>
+          <li><em>🔁</em>播放失败重试</li>
+          <li><em>🛡️</em>连点保护与轻量翻页过渡</li>
+          <li><em>🪟</em>系统级画中画</li>
+          <li><em>📖</em>我的 · 追番日志</li>
+        </ul>
+        <div class="dl-btns">
+          <a class="dl-btn" href="https://silisili.lanzouu.com/iCHZq4hkjb9g" target="_blank" rel="noopener">安卓下载 v1.0.10</a>
+          <div class="dl-note">与原版数据互通，可放心升级</div>
+        </div>
+      </div>
+
+      <div class="dl-card alt reveal">
+        <div class="dl-top">
+          <h3>哩哩动漫 PC 版</h3>
+          <span class="dl-badge blue">20261128 · v1.0.3</span>
+        </div>
+        <div class="dl-meta">Windows 电脑端 · 大屏体验</div>
+        <ul class="dl-list">
+          <li><em>🎚️</em>Kazumi 式进度条 + 鼠标交互</li>
+          <li><em>⚙️</em>播放页设置侧栏</li>
+          <li><em>🪟</em>子窗顶栏重做</li>
+          <li><em>💬</em>播放页可发评论</li>
+          <li><em>📐</em>网格 8/6 统一、字号 +1</li>
+          <li><em>⏭️</em>跳过片头片尾</li>
+        </ul>
+        <div class="dl-btns">
+          <a class="dl-btn blue" href="https://silisili.lanzouu.com/iRJfw4hkjb0h" target="_blank" rel="noopener">PC 版下载 v1.0.3</a>
+          <div class="dl-note">与手机端内容互通，切换设备继续看</div>
+        </div>
+      </div>
+
+      <div class="dl-card dim reveal">
+        <div class="dl-top">
+          <h3>嘶哩嘶哩动漫（原版）</h3>
+          <span class="dl-badge gray">原版不再维护</span>
+        </div>
+        <div class="dl-meta">Android 3.2.5 / iOS 3.2.3</div>
+        <ul class="dl-list">
+          <li><em>✅</em>原版本仍在正常使用</li>
+          <li><em>🔗</em>数据与新版互通</li>
+          <li><em>🍎</em>iOS 端目前仅原版可用</li>
+        </ul>
+        <div class="dl-btns">
+          <a class="dl-btn line" href="https://www.sssfun.cc/app/3.2.5.apk" target="_blank" rel="noopener">安卓下载 3.2.5</a>
+          <a class="dl-btn line" href="https://www.sssfun.cc/app/3.2.3.ipa" target="_blank" rel="noopener">iOS 下载 3.2.3</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-card reveal">
+      <span style="font-size:19px;line-height:1.2">⚠️</span>
+      <div><b>批量下载功能请慎用：</b>一次性大批量下载容易导致客户端崩溃，建议分批、少量下载；下载链接若失效，可通过失联发布页获取最新地址。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= §3 界面预览 ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Part 03 · Preview</div>
+      <h2><span class="idx">3</span>界面预览</h2>
+      <p>安卓手机端与 PC 电脑端实际界面一览</p>
+    </div>
+
+    <div class="sub-head reveal">
+      <span class="sub-tag">安卓端</span>
+      <span class="sub-note">手机 App · 浅色 / 深色主题与播放页</span>
+    </div>
+    <div class="shot-grid">
+      <div class="shot reveal">
+        <div class="phone"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QD12bAjYno7Z68x3O8Hc4j8vnac" alt="安卓首页浅色模式"></div>
+        <div class="shot-cap"><b>首页 · 浅色</b><span>推荐 / 继续看</span></div>
+      </div>
+      <div class="shot reveal">
+        <div class="phone"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ASgXb0SJAoez5yx3IqHcaUiinTd" alt="安卓首页深色模式"></div>
+        <div class="shot-cap"><b>首页 · 深色</b><span>夜间护眼</span></div>
+      </div>
+      <div class="shot reveal">
+        <div class="phone"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GQFVbpQSxoesCgxXlrRc6yYJnor" alt="番剧详情浅色"></div>
+        <div class="shot-cap"><b>详情 · 浅色</b><span>简介 / 线路 / 选集</span></div>
+      </div>
+      <div class="shot reveal">
+        <div class="phone"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IsAGb8X2Io8VT8xvy00cOZAsnsm" alt="番剧详情深色"></div>
+        <div class="shot-cap"><b>详情 · 深色</b><span>评分 / 追番</span></div>
+      </div>
+      <div class="shot wide reveal">
+        <div class="phone wide"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hk56bpFeJo5eqpxaRztcmivLnQ1" alt="横屏播放器"></div>
+        <div class="shot-cap"><b>横屏播放器</b><span>弹幕 / 倍速 / 清晰度 / 选集</span></div>
+      </div>
+    </div>
+
+    <div class="sub-head reveal">
+      <span class="sub-tag pc">PC 端</span>
+      <span class="sub-note">Windows 桌面版 · 首页 / 详情 / 播放 / 追番日志</span>
+    </div>
+    <div class="pc-grid">
+      <div class="pc-shot reveal">
+        <div class="desktop"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NKmTbyEGeolHblxVglqcGBkLnQl" alt="PC 首页浅色"></div>
+        <div class="shot-cap"><b>首页 · 浅色</b><span>轮播 Banner / 继续观看</span></div>
+      </div>
+      <div class="pc-shot reveal">
+        <div class="desktop"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ELtJbZ5lnoyEVFxvKDccYSQxnQq" alt="PC 首页深色"></div>
+        <div class="shot-cap"><b>首页 · 深色</b><span>深色模式 / 侧边导航</span></div>
+      </div>
+      <div class="pc-shot reveal">
+        <div class="desktop"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HACobFhmuoMEdGxvcybcaNuYndf" alt="PC 番剧详情"></div>
+        <div class="shot-cap"><b>番剧详情</b><span>剧集列表 / 制作信息</span></div>
+      </div>
+      <div class="pc-shot reveal">
+        <div class="desktop"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X7HNbjUVTodjQWxN018czQA4nSc" alt="PC 播放器"></div>
+        <div class="shot-cap"><b>桌面播放器</b><span>简介 / 选集 / 投屏</span></div>
+      </div>
+      <div class="pc-shot span2 reveal">
+        <div class="desktop"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MeYzbAOT5o4JiuxeSgSc9mdDnRc" alt="PC 追番日志"></div>
+        <div class="shot-cap"><b>我的 · 追番日志</b><span>日漫 / 国漫 / 其他 · 按年份统计</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= §4 更新日志（倒序） ================= -->
+<section id="changelog">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Part 04 · Changelog</div>
+      <h2><span class="idx">4</span>更新日志</h2>
+      <p>按时间倒序排列，最新在最上：先双端版本演进，再站点历史更新</p>
+    </div>
+
+    <!-- 4.1 双端版本演进 -->
+    <div class="log-block reveal">
+      <div class="lb-head">
+        <div class="lb-title">哩哩动漫 · 双端版本演进</div>
+        <div class="lb-desc">安卓 1.0.0 → 1.0.10（2026-10-18 ~ 11-28，共 12 次出包）　桌面 1.0.0 → 1.0.3（2026-11-12 ~ 11-28，共 4 次出包）</div>
+      </div>
+      <div class="legend">
+        <span><i class="l-ax"></i>安卓包</span>
+        <span><i class="l-pc"></i>桌面包</span>
+        <span><i class="l-none"></i>当期无该端出包</span>
+      </div>
+
+      <div class="evo">
+        <!-- 11-28 -->
+        <div class="evo-row">
+          <div class="evo-date">11-28<em>当前</em></div>
+          <div class="e-item current">
+            <div class="e-head">安卓 1.0.10 <span class="nw">最新</span></div>
+            <div class="e-body">跳过片头片尾（打点 + 自动跳）、胶囊 toast、播放失败重试、连点保护与轻量翻页过渡</div>
+          </div>
+          <div class="e-item pc current">
+            <div class="e-head">桌面 1.0.3 <span class="nw">最新</span></div>
+            <div class="e-body">Kazumi 式进度条 + 鼠标交互（滚轮音量 / 长按 3x / 截图）、播放页设置侧栏、子窗顶栏重做、播放页可发评论；网格 8/6 统一、字号 +1、设置页卡片化、窗口圆角；跳过片头片尾</div>
+          </div>
+        </div>
+
+        <!-- 11-21 -->
+        <div class="evo-row">
+          <div class="evo-date">11-21</div>
+          <div class="e-item">
+            <div class="e-head">安卓 1.0.9</div>
+            <div class="e-body">小窗弹幕对齐当前进度、小窗弹幕可举报、投屏图标改方框 TV（双端同款）</div>
+          </div>
+          <div class="e-item pc">
+            <div class="e-head">桌面 1.0.2</div>
+            <div class="e-body">分类页时间 / 热度 / 评分排序、常驻选集按钮收紧、投屏图标统一、反馈提交落库昵称、播放失败黑屏兜底</div>
+          </div>
+        </div>
+
+        <!-- 11-16 -->
+        <div class="evo-row">
+          <div class="evo-date">11-16</div>
+          <div class="e-item">
+            <div class="e-head">安卓 1.0.8</div>
+            <div class="e-body">弹幕密集内存飙升 / 闪退治理（架构回退到按条目模型、释放配对、在飞上限 120、正则静态化）、公告与反馈未读角标、修改密码入口；平板退全屏不再强制竖屏</div>
+          </div>
+          <div class="e-item none">当期无桌面包</div>
+        </div>
+
+        <!-- 11-15 -->
+        <div class="evo-row">
+          <div class="evo-date">11-15</div>
+          <div class="e-item">
+            <div class="e-head">安卓 1.0.7</div>
+            <div class="e-body">详情页补「上次看到第几集 · 已看 X%」、跨设备进度按秒级时间戳取新（本地优先、云上传不回落）</div>
+          </div>
+          <div class="e-item pc">
+            <div class="e-head">桌面 1.0.1</div>
+            <div class="e-body">自绘无边框标题栏（三键 + 缩放热区）、子窗拖拽缩放闪黑修复、详情页续看提示、站内推荐与本季新番卡片同尺寸</div>
+          </div>
+        </div>
+
+        <!-- 11-12 -->
+        <div class="evo-row">
+          <div class="evo-date">11-12</div>
+          <div class="e-item">
+            <div class="e-head">安卓 1.0.6 <span class="vt" style="color:var(--amber)">过渡包</span></div>
+            <div class="e-body">与 1.0.5 同期零散修复一并出包，无独立对外变更记录</div>
+          </div>
+          <div class="e-item none">当期无桌面包</div>
+        </div>
+
+        <!-- 11-05 → 11-12 桌面首版 -->
+        <div class="evo-row">
+          <div class="evo-date">11-05<br>→11-12</div>
+          <div class="e-item none">当期无安卓包</div>
+          <div class="e-item pc">
+            <div class="e-head">桌面 1.0.0 <span class="vt">Windows 版成型</span></div>
+            <div class="e-body">BiliSail 式横屏外壳、三栏详情页、播放器弹窗 + 双档全屏、独立播放子窗、mpv/WebView2 双内核、弹幕单 Painter；更新检测 + 日活上报；首发 NSIS 安装包与绿色 zip</div>
+          </div>
+        </div>
+
+        <!-- 10-31 → 11-02 -->
+        <div class="evo-row">
+          <div class="evo-date">10-31<br>→11-02</div>
+          <div class="e-item">
+            <div class="e-head">安卓 1.0.5</div>
+            <div class="e-body">设置页「清理缓存」、用户参与标签纠错 + 后台审核、弹幕颜色统一十进制（修后台入库变黑）</div>
+          </div>
+          <div class="e-item none">当期无桌面包</div>
+        </div>
+
+        <!-- 10-29 -->
+        <div class="evo-row">
+          <div class="evo-date">10-29</div>
+          <div class="e-item">
+            <div class="e-head">安卓 1.0.4</div>
+            <div class="e-body">弹幕「必须登录」改由服务端开关控制、弹幕防重 + 3 秒冷却、播放器三项续播修复（等 seek 就绪、记线路、切线路保进度）、时间统一按北京时间换算</div>
+          </div>
+          <div class="e-item none">当期无桌面包</div>
+        </div>
+
+        <!-- 10-25 → 10-27 -->
+        <div class="evo-row">
+          <div class="evo-date">10-25<br>→10-27</div>
+          <div class="e-item">
+            <div class="e-head">安卓 1.0.3</div>
+            <div class="e-body">观看历史排序、追番筛选、播放卡顿优化</div>
+          </div>
+          <div class="e-item none">当期无桌面包</div>
+        </div>
+
+        <!-- 10-22 → 10-25 -->
+        <div class="evo-row">
+          <div class="evo-date">10-22<br>→10-25</div>
+          <div class="e-item">
+            <div class="e-head">安卓 1.0.2 <span class="vt">4 项优化定版</span></div>
+            <div class="e-body">投屏态自动下一集、观看历史进度条 + 百分比、主题切换即时生效、我的页按 B 站风重做、历史点进去从进度续播</div>
+          </div>
+          <div class="e-item none">当期无桌面包</div>
+        </div>
+
+        <!-- 10-21 → 10-22 -->
+        <div class="evo-row">
+          <div class="evo-date">10-21<br>→10-22</div>
+          <div class="e-item">
+            <div class="e-head">安卓 1.0.1 <span class="vt">首个 21MB 纯净包</span></div>
+            <div class="e-body">详情页追番 / 追番人数、播放器屏幕锁、进度条补播放 / 下一集按钮、compat 内核无声修复；正式改为纯 arm64 混淆交付</div>
+          </div>
+          <div class="e-item none">当期无桌面包</div>
+        </div>
+
+        <!-- 10-18 → 10-21 -->
+        <div class="evo-row">
+          <div class="evo-date">10-18<br>→10-21</div>
+          <div class="e-item">
+            <div class="e-head">安卓 1.0.0 <span class="vt">首版 · 内测</span></div>
+            <div class="e-body">白天 / 黑夜主题、播放器手势（双击暂停 · 长按 3x · 左右亮度音量）、自动下一集、首次开启 R8 混淆</div>
+          </div>
+          <div class="e-item none">当期无桌面包</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 4.2 站点历史更新 -->
+    <div class="log-block reveal">
+      <div class="lb-head">
+        <div class="lb-title">站点历史更新</div>
+        <div class="lb-desc">2022-08-28 ~ 2024-08-20 · 编号 1 → 50 · 倒序排列</div>
+      </div>
+
+      <div class="his">
+        <div class="his-item">
+          <div class="his-date">2024-08-20</div>
+          <div class="his-body"><ul><li><span class="n">50</span>APP 升级到 3.2.3 版本</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2024-08-19</div>
+          <div class="his-body"><ul>
+            <li><span class="n">48</span>PC 端新增在线统计</li>
+            <li><span class="n">49</span>PC 端新增实时聊天弹幕【鼠标右击「发送」可进行切换】</li>
+          </ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2024-06-14</div>
+          <div class="his-body"><ul><li><span class="n">47</span>APP 升级到 3.2.2 版本，老版本将全部失联</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2024-06-01</div>
+          <div class="his-body"><ul><li><span class="n">46</span>PC 端弹幕系统更新，可以实时刷新弹幕，播放器新增在线观看人数显示</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2024-03-26</div>
+          <div class="his-body"><ul><li><span class="n">44</span>PC 端播放器升级，支持画中画功能</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2024-01-11</div>
+          <div class="his-body"><ul><li><span class="n">43</span>APP 升级到 3.0.0 版本，优化播放器，新增 P2P 技术，新增搜索预览，新增最近播放，优化后端设置</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2024-01-06</div>
+          <div class="his-body"><ul><li><span class="n">42</span>PC 网页端新增云追番功能，追番记录调用收藏数据，跟随账号数据！</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-12-15</div>
+          <div class="his-body"><ul><li><span class="n">41</span>PC 网页端播放记录（时光机）升级，最大支持 100 个番剧记录，含更新信息、追剧提醒、播放进度</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-11-28</div>
+          <div class="his-body"><ul>
+            <li><span class="n">39</span>推荐页面 6 图改 8 图</li>
+            <li><span class="n">40</span>番剧更新表 PC 端改超内容下滚，尽量显示全部</li>
+          </ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-09-11</div>
+          <div class="his-body"><ul><li><span class="n">38</span>网页版页面代码重构，不清楚使用方法建议加闲聊群</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-07-24</div>
+          <div class="his-body"><ul><li><span class="n">37</span>APP 升级至 2.8.8 版本：优化后台设置、其他小优化</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-07-06</div>
+          <div class="his-body"><ul><li><span class="n">36</span>APP 升级至 2.8.7 版本：修复弹幕库兼容导致的进度条卡顿、优化进入播放页可能导致的卡顿</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-05-30</div>
+          <div class="his-body"><ul>
+            <li><span class="n">36</span>APP 升级至 2.8.6 版本，全屏增加弹幕设置（文字大小、显示区域、弹幕速度、不透明度）</li>
+            <li><span class="n">37</span>修复 APP 可能无法播放 bug</li>
+          </ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-05-26</div>
+          <div class="his-body"><ul><li><span class="n">35</span>APP 与 PC 端弹幕同步</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-05-22</div>
+          <div class="his-body"><ul><li><span class="n">34</span>APP 苹果和安卓双端大版本升级优化，体验更佳</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-05-09</div>
+          <div class="his-body"><ul>
+            <li><span class="n">32</span>PC 端新增追番统计功能，详情页与播放页的播放器显示追番计数</li>
+            <li><span class="n">33</span>修复 iPad 播放器不识别、无法全屏问题，切换到 wap 播放器</li>
+          </ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-04-18</div>
+          <div class="his-body"><ul>
+            <li><span class="n">29</span>PC 端动态加载优化</li>
+            <li><span class="n">30</span>PC 端播放记录优化，直接跳转到分集</li>
+            <li><span class="n">31</span>番剧时间表分番剧、国创</li>
+          </ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-03-09</div>
+          <div class="his-body"><ul><li><span class="n">28</span>PC 首页新增弹幕数统计</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-03-07</div>
+          <div class="his-body"><ul>
+            <li><span class="n">25</span>首页：更新时间表换时间线，更换动态页</li>
+            <li><span class="n">26</span>分类页：筛选功能点改点拉样式</li>
+            <li><span class="n">27</span>播放页新增宽屏窄屏切换、网页全屏、屏内选集</li>
+          </ul>
+          <div class="his-note">特别提醒，查看本次更新需清空浏览器缓存！满满的细节（by 一只喵）</div>
+          </div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-02-05</div>
+          <div class="his-body"><ul><li><span class="n">24</span>重构 PC 播放器代码，修复已知 BUG，优化加载视频速度，支持全屏下一集播放</li></ul>
+          <div class="his-note">（by 一只喵）</div>
+          </div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-01-31</div>
+          <div class="his-body"><ul>
+            <li><span class="n">22</span>PC 页面全面升级，播放无刷新，可丝滑点击下一集，播放页面集数改版</li>
+            <li><span class="n">23</span>PC 播放器全面升级，丝滑加载，全屏播放优化，新增弹幕举报</li>
+          </ul>
+          <div class="his-note">（by 一只喵）</div>
+          </div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-01-10</div>
+          <div class="his-body"><ul><li><span class="n">21</span>初版 APP 和大家见面了，S 站真正意义上的第一个 APP</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2023-01-09</div>
+          <div class="his-body"><ul>
+            <li><span class="n">19</span>PC 端瀑布流修改至翻页</li>
+            <li><span class="n">20</span>升级后端程序为 app 作准备</li>
+          </ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2022-11-28</div>
+          <div class="his-body"><ul><li><span class="n">18</span>手机页面改版升级，修复已知 BUG</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2022-11-03</div>
+          <div class="his-body"><ul>
+            <li><span class="n">16</span>完善 PC 清空播放记录功能</li>
+            <li><span class="n">17</span>修复 WAP 页面历史记录显示错位</li>
+          </ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2022-10-26</div>
+          <div class="his-body"><ul>
+            <li><span class="n">14</span>完成主站版本升级</li>
+            <li><span class="n">15</span>动态页修改为评论聚合</li>
+          </ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2022-10-17</div>
+          <div class="his-body"><ul>
+            <li><span class="n">11</span>PC 端弹幕播放器默认样式修改</li>
+            <li><span class="n">12</span>PC 端分类新增排序方式</li>
+            <li><span class="n">13</span>优化首页焦点图显示方式</li>
+          </ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2022-09-12</div>
+          <div class="his-body"><ul>
+            <li><span class="n">9</span>新增下载功能</li>
+            <li><span class="n">10</span>修复搜索后点击图片再次搜索</li>
+          </ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2022-09-06</div>
+          <div class="his-body"><ul><li><span class="n">8</span>手机端 H5 播放器优化</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2022-09-02</div>
+          <div class="his-body"><ul><li><span class="n">7</span>完善点击收藏时，未登录直接弹出登录框登录或注册</li></ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2022-08-30</div>
+          <div class="his-body"><ul>
+            <li><span class="n">4</span>修复点击不增加问题</li>
+            <li><span class="n">5</span>修复弹幕不匹配问题</li>
+            <li><span class="n">6</span>修改分集颜色区别显示，区分当前集数</li>
+          </ul></div>
+        </div>
+        <div class="his-item">
+          <div class="his-date">2022-08-28</div>
+          <div class="his-body"><ul>
+            <li><span class="n">1</span>修复评论功能</li>
+            <li><span class="n">2</span>新增收藏功能</li>
+            <li><span class="n">3</span>新增会员中心</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="download">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <h2>现在就开始追番吧</h2>
+        <p>安卓装 v1.0.10 升级版，电脑装 PC 版 v1.0.3，iOS 用原版 3.2.3 —— 双端数据互通，换设备接着看。域名或下载地址有变动，来这一页或失联发布页查最新入口。</p>
+        <div class="cta-btns">
+          <a class="btn btn-primary" href="https://silisili.lanzouu.com/iCHZq4hkjb9g" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
+            <span><span class="t">安卓下载 v1.0.10</span><span class="s">升级版 · 推荐安装</span></span>
+          </a>
+          <a class="btn btn-ghost" href="https://silisili.lanzouu.com/iRJfw4hkjb0h" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7v2h3a1 1 0 1 1 0 2H7a1 1 0 1 1 0-2h3v-2H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v7h16V7H4z"/></svg>
+            <span><span class="t">PC 版下载 v1.0.3</span><span class="s">Windows 电脑端</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="qr-box">
+        <img class="qr" src="https://i1.go2yd.com/image.php?url=YD_cnt_283_021SnFIlApDw" alt="扫码下载哩哩动漫 v1.0.10">
+        <b>扫码下载 v1.0.10</b>
+        <span>扫码直达安卓版下载页</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="f-brand">哩哩动漫 · 嘶哩嘶哩动漫</div>
+        <div>永久发布展示页 · 域名 / 下载 / 预览 / 更新日志</div>
+        <div>应用内容仅供个人学习与技术交流使用，请勿用于商业分发。</div>
+      </div>
+      <div class="f-col">
+        <b>域名地址</b>
+        <div>www.sssfun.cc（首选）</div>
+        <div>www.silisilifun.cc</div>
+        <div>www.silisili.link</div>
+      </div>
+      <div class="f-col">
+        <b>失联发布页</b>
+        <a href="https://silisili-link.github.io/" target="_blank" rel="noopener">silisili-link.github.io</a>
+        <div style="font-size:11.5px;color:#b3a2ab;margin-top:4px">所有域名失效时从这里找最新地址</div>
+      </div>
+      <div class="f-col">
+        <b>版本速览</b>
+        <div>安卓 v1.0.10（升级版）</div>
+        <div>PC 版 v1.0.3</div>
+        <div>原版安卓 3.2.5 / iOS 3.2.3</div>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 LILI Anime · 永久发布展示页</div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const toast = document.getElementById('toast');
+  let t;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(()=>toast.classList.remove('show'), 2600);
+  }
+  document.querySelectorAll('a[href^="http"]').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      if(/lanzouu|sssfun|silisili/i.test(a.href)){
+        showToast('正在打开外部链接，如打不开请到失联发布页获取最新地址');
+      }
+    });
+  });
+</script>
 </body>
 </html>
