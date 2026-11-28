@@ -108,6 +108,31 @@
   .dom-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5fd6a5,var(--green))}
   .dom-bar i.slow{background:linear-gradient(90deg,#ffcf8a,#e09a2a)}
   .dom-note{font-size:11.5px;color:#a08e97;margin-top:10px;line-height:1.7}
+  .probe-hint{font-size:11.5px;color:#b3a2ab;line-height:1.8;margin-top:14px}
+  /* 探测状态 */
+  .dom-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .probe-state{font-size:12px;color:var(--muted)}
+  .probe-state .ok{color:var(--green);font-weight:700}
+  .probe-state .bad{color:#d64545;font-weight:700}
+  .probe-btn{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--pink);
+    background:#fff;border:1.5px solid var(--pink-soft);padding:7px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+  .probe-btn:hover{background:var(--pink-soft-2);border-color:var(--pink)}
+  .probe-btn svg{width:14px;height:14px}
+  .probe-btn[disabled]{opacity:.55;cursor:default}
+  .probe-btn.spin svg{animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .dom-status.pending{color:var(--muted)}
+  .dom-status.pending .d{background:#c9c1c5;box-shadow:none;animation:blink 1.2s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+  .dom-status.ok{color:var(--green)}
+  .dom-status.ok .d{background:var(--green);box-shadow:0 0 0 3px rgba(34,160,107,.12)}
+  .dom-status.fail{color:#d64545}
+  .dom-status.fail .d{background:#d64545;box-shadow:0 0 0 3px rgba(214,69,69,.13)}
+  .dom.is-fail{opacity:.92}
+  .dom.is-fail::before{background:linear-gradient(90deg,#f28b8b,#ffb6b6)}
+  .dom-bar i{transition:width .55s cubic-bezier(.2,.7,.3,1)}
+  .dom-bar i.slow{background:linear-gradient(90deg,#ffcf8a,#e09a2a)}
+  .dom-bar i.bad{background:linear-gradient(90deg,#ff9b9b,#d64545)}
 
   .tip-card{display:flex;gap:13px;align-items:flex-start;background:#fffaf0;border:1px solid #ffe6bd;border-radius:16px;padding:16px 20px;margin-top:20px;font-size:13px;color:#8c6a35;line-height:1.8}
   .tip-card b{color:var(--amber)}
@@ -358,48 +383,60 @@
     <div class="sec-head reveal">
       <div class="kicker">Part 01 · Domains</div>
       <h2><span class="idx">1</span>嘶哩嘶哩域名地址</h2>
-      <p>三个域名当前均连接成功，延迟数值为最近一次探测结果</p>
+      <p>页面打开时由浏览器实时探测各域名的连通性与延迟，数值反映你当前的网络环境</p>
+    </div>
+
+    <div class="dom-tools reveal">
+      <span class="probe-state" id="probeState">正在检测各域名连通性与延迟…</span>
+      <button class="probe-btn" id="reprobe" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4V1L8 5l4 4V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>
+        重新检测
+      </button>
     </div>
 
     <div class="dom-grid">
-      <div class="dom reveal">
+      <article class="dom" data-host="www.silisilifun.com" data-note="备用域名 · 若主域访问异常可切换此域名">
         <div class="dom-top">
-          <div class="dom-name">www.silisilifun.cc</div>
-          <a class="dom-go" href="https://www.silisilifun.cc" target="_blank" rel="noopener">访问</a>
+          <div class="dom-name">www.silisilifun.com</div>
+          <a class="dom-go" href="https://www.silisilifun.com" target="_blank" rel="noopener">访问</a>
         </div>
-        <div class="dom-status"><span class="d"></span>连接成功</div>
-        <div class="dom-lat"><span>延迟</span><b>665.40 ms</b></div>
-        <div class="dom-bar"><i style="width:67.4%"></i></div>
+        <div class="dom-status pending"><span class="d"></span><span class="st">检测中…</span></div>
+        <div class="dom-lat"><span>延迟</span><b class="ms">-- ms</b></div>
+        <div class="dom-bar"><i style="width:0%"></i></div>
         <div class="dom-note">备用域名 · 若主域访问异常可切换此域名</div>
-      </div>
+      </article>
 
-      <div class="dom reveal">
+      <article class="dom" data-host="www.silisili.link" data-note="备用域名 · 高峰期可与其他域名轮换">
         <div class="dom-top">
           <div class="dom-name">www.silisili.link</div>
           <a class="dom-go" href="https://www.silisili.link" target="_blank" rel="noopener">访问</a>
         </div>
-        <div class="dom-status"><span class="d"></span>连接成功</div>
-        <div class="dom-lat"><span>延迟</span><b>987.10 ms</b></div>
-        <div class="dom-bar"><i class="slow" style="width:100%"></i></div>
-        <div class="dom-note">延迟偏高 · 高峰期建议优先使用其他两个域名</div>
-      </div>
+        <div class="dom-status pending"><span class="d"></span><span class="st">检测中…</span></div>
+        <div class="dom-lat"><span>延迟</span><b class="ms">-- ms</b></div>
+        <div class="dom-bar"><i style="width:0%"></i></div>
+        <div class="dom-note">备用域名 · 高峰期可与其他域名轮换</div>
+      </article>
 
-      <div class="dom reveal">
+      <article class="dom" data-host="www.sssfun.cc" data-note="主域名 · 站点与下载页入口">
         <div class="dom-top">
           <div class="dom-name">www.sssfun.cc</div>
           <a class="dom-go" href="https://www.sssfun.cc" target="_blank" rel="noopener">访问</a>
         </div>
-        <div class="dom-status"><span class="d"></span>连接成功</div>
-        <div class="dom-lat"><span>延迟</span><b>335.90 ms</b></div>
-        <div class="dom-bar"><i style="width:34%"></i></div>
-        <div class="dom-note">延迟最低 · 当前推荐首选访问域名</div>
-      </div>
+        <div class="dom-status pending"><span class="d"></span><span class="st">检测中…</span></div>
+        <div class="dom-lat"><span>延迟</span><b class="ms">-- ms</b></div>
+        <div class="dom-bar"><i style="width:0%"></i></div>
+        <div class="dom-note">主域名 · 站点与下载页入口</div>
+      </article>
     </div>
+
+    <noscript><div class="tip-card" style="margin-top:16px"><div><b>提示：</b>当前浏览器禁用了 JavaScript，域名连接状态与延迟无法实时检测，请直接点击各域名「访问」按钮。</div></div></noscript>
 
     <div class="tip-card reveal">
       <span style="font-size:19px;line-height:1.2">💡</span>
       <div><b>使用说明：</b>以上域名打开会是一个搜索页面，点击「logo」弹窗，或者输入「silisilinb」，等待奇迹发生。</div>
     </div>
+
+    <p class="probe-hint">探测方式：页面在你的浏览器内直接向各域名发起请求并记录往返耗时（含 DNS 与 TLS 握手，取热连接结果），因此数值随本机网络、运营商线路与时段变化，仅供横向参考。</p>
 
     <div class="mirror reveal">
       <div>
@@ -937,7 +974,7 @@
       <div class="f-col">
         <b>域名地址</b>
         <div>www.sssfun.cc（首选）</div>
-        <div>www.silisilifun.cc</div>
+        <div>www.silisilifun.com</div>
         <div>www.silisili.link</div>
       </div>
       <div class="f-col">
@@ -977,6 +1014,126 @@
       }
     });
   });
+
+  /* ---------- 域名连通性 / 延迟实时探测 ---------- */
+  (function(){
+    const cards  = Array.from(document.querySelectorAll('.dom'));
+    const state  = document.getElementById('probeState');
+    const btn    = document.getElementById('reprobe');
+    const WARM_MS = 6000;   // 预热请求超时
+    const TEST_MS = 4000;   // 计时请求超时
+    let running = false;
+
+    function timedFetch(url, limit){
+      const t0 = performance.now();
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), limit);
+      return fetch(url, {mode:'no-cors', cache:'no-store', redirect:'follow', signal:ctrl.signal})
+        .then(() => { clearTimeout(timer); return {ok:true, ms: performance.now() - t0}; })
+        .catch(() => { clearTimeout(timer); return {ok:false, ms:null}; });
+    }
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    async function probe(host){
+      // 第一次请求用于建连 / DNS / TLS 预热（首包含握手，耗时会明显偏长）
+      let warm = await timedFetch(`https://${host}/?_probe=${Date.now()}`, WARM_MS);
+      if (!warm.ok){
+        // 弱网下首包易超时，稍作等待后重试一次，避免误判为不可用
+        await sleep(600);
+        warm = await timedFetch(`https://${host}/?retry=${Date.now()}`, WARM_MS);
+      }
+      if (!warm.ok) return {ok:false, ms:null};
+      // 第二次计时，反映热连接的真实往返时间
+      const real = await timedFetch(`https://${host}/?rtt=${Date.now()}`, TEST_MS);
+      return real.ok ? {ok:true, ms: real.ms} : {ok:true, ms: warm.ms};
+    }
+
+    function fmt(ms){
+      if (ms == null) return '—';
+      return (ms >= 1000 ? (ms/1000).toFixed(2) + ' s' : ms.toFixed(2) + ' ms');
+    }
+
+    function paint(card, res, maxMs){
+      const st  = card.querySelector('.dom-status');
+      const stt = card.querySelector('.st');
+      const msEl = card.querySelector('.ms');
+      const bar = card.querySelector('.dom-bar i');
+      const note = card.querySelector('.dom-note');
+
+      st.classList.remove('pending','ok','fail');
+      if (res.ok){
+        st.classList.add('ok');
+        card.classList.remove('is-fail');
+        stt.textContent = '连接成功';
+        msEl.textContent = fmt(res.ms);
+        bar.classList.remove('bad','slow');
+        if (res.ms >= 800) bar.classList.add('slow');
+        const pct = maxMs ? Math.max(12, Math.min(100, res.ms / maxMs * 100)) : 12;
+        bar.style.width = pct.toFixed(1) + '%';
+        note.textContent = card.dataset.note;
+      } else {
+        st.classList.add('fail');
+        card.classList.add('is-fail');
+        stt.textContent = '连接失败';
+        msEl.textContent = '—';
+        bar.classList.remove('slow');
+        bar.classList.add('bad');
+        bar.style.width = '0%';
+        note.textContent = '当前无法连接（超时或被网络拦截），可稍后重新检测';
+      }
+    }
+
+    async function run(){
+      if (running) return;
+      running = true;
+      btn.disabled = true;
+      btn.classList.add('spin');
+      state.innerHTML = '正在检测各域名连通性与延迟…';
+      cards.forEach(c => {
+        const st = c.querySelector('.dom-status');
+        st.classList.remove('ok','fail');
+        st.classList.add('pending');
+        c.classList.remove('is-fail');
+        c.querySelector('.st').textContent = '检测中…';
+        c.querySelector('.ms').textContent = '-- ms';
+        const bar = c.querySelector('.dom-bar i');
+        bar.classList.remove('bad','slow');
+        bar.style.width = '0%';
+      });
+
+      const results = await Promise.all(cards.map(c => probe(c.dataset.host)));
+      const okList = results.filter(r => r.ok);
+      const maxMs = okList.length ? Math.max(...okList.map(r => r.ms)) : 0;
+
+      results.forEach((r, i) => paint(cards[i], r, maxMs));
+
+      // 标出实测最快的域名
+      if (okList.length){
+        const fastestIdx = results.reduce((best, r, i) => (r.ok && (best < 0 || r.ms < results[best].ms)) ? i : best, -1);
+        cards.forEach((c, i) => {
+          if (i === fastestIdx) c.querySelector('.dom-note').textContent = c.dataset.note + ' · 当前实测最快';
+        });
+      }
+
+      const now = new Date();
+      const hhmmss = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2,'0')).join(':');
+      if (okList.length === cards.length){
+        state.innerHTML = `<span class="ok">全部 ${cards.length} 个域名连接正常</span> · 检测时间 ${hhmmss}`;
+      } else if (okList.length){
+        state.innerHTML = `<span class="ok">${okList.length} 个可用</span> / ${cards.length} 个域名 · <span class="bad">${cards.length - okList.length} 个无法连接</span> · 检测时间 ${hhmmss}`;
+      } else {
+        state.innerHTML = `<span class="bad">当前网络下 ${cards.length} 个域名均无法连接</span> · 检测时间 ${hhmmss}`;
+      }
+
+      btn.disabled = false;
+      btn.classList.remove('spin');
+      running = false;
+    }
+
+    btn.addEventListener('click', run);
+    run();
+  })();
 </script>
 </body>
 </html>
